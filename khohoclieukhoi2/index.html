@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kho học liệu số dùng chung - Tổ khối 2</title>
+<meta name="description" content="Kho học liệu số dùng chung của tổ khối 2. Mở trên điện thoại, không cần cài đặt, không cần đăng nhập.">
+<style>
+:root{--forest:#193e3d;--teal:#156e68;--cream:#f5f2e9;--gold:#dba75d;--paper:#fffdfa;--ink:#163333;--muted:#526965;--line:#dfe6e1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;-webkit-text-size-adjust:100%}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+header{background:var(--forest);color:var(--cream);padding:18px 0 0}
+header .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+header h1{font-size:22px;margin-top:2px}
+nav .wrap{display:flex;gap:8px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+nav{background:var(--forest)}
+nav button{font:inherit;font-weight:600;border:0;border-radius:999px;padding:10px 18px;background:#ffffff1a;color:var(--cream);cursor:pointer}
+nav button[aria-selected=true]{background:var(--cream);color:var(--forest)}
+main{padding:22px 0 60px}
+.hero{background:var(--paper);border-radius:18px;overflow:hidden;box-shadow:0 2px 14px #193e3d14;margin-bottom:18px}
+.hero img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#dde6e0}
+.hero .t{padding:22px}
+.hero h2{font-size:27px;line-height:1.25;color:var(--forest)}
+.hero p{color:var(--muted);margin-top:8px}
+.gates{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+@media(max-width:620px){.gates{grid-template-columns:1fr}}
+.gate{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;text-align:left;font:inherit;padding:0;width:100%}
+.gate img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#dde6e0}
+.gate .t{padding:16px}
+.gate b{font-size:19px;color:var(--forest);display:block}
+.gate span{color:var(--muted);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.stat{background:var(--forest);color:var(--cream);border-radius:14px;padding:16px;text-align:center}
+.stat b{display:block;font-size:30px;line-height:1.1}
+.stat span{font-size:13px;opacity:.85}
+.mons{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.mon{display:flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 6px;font:inherit;font-weight:600;font-size:14px;color:var(--forest);cursor:pointer}
+.mon img{width:30px;height:30px;border-radius:50%;object-fit:cover;background:#eee}
+.mon[aria-pressed=true]{background:var(--forest);color:var(--cream);border-color:var(--forest)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.filters select,.filters input{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:inherit}
+.filters input{flex:1;min-width:180px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#dde6e0}
+.card .t{padding:12px;flex:1;display:flex;flex-direction:column;gap:6px}
+.card h3{font-size:16px;color:var(--forest)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:#156e6818;color:var(--teal);align-self:flex-start}
+.meta{font-size:12px;color:var(--muted);margin-top:auto}
+.card a.open{display:block;text-align:center;background:var(--teal);color:#fff;text-decoration:none;padding:10px;font-weight:600}
+.week{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.week h3{color:var(--forest);font-size:19px}
+.task{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.task img{width:68px;height:68px;border-radius:12px;object-fit:cover;flex:0 0 auto;background:#dde6e0}
+.task b{display:block;color:var(--forest)}
+.task p{font-size:14px;color:var(--muted)}
+.note{background:#dba75d22;border-left:4px solid var(--gold);padding:12px 14px;border-radius:0 10px 10px 0;font-size:14px;margin:14px 0}
+.empty{background:var(--paper);border:1px dashed var(--line);border-radius:14px;padding:28px;text-align:center;color:var(--muted)}
+.btn{font:inherit;font-weight:600;border:0;border-radius:10px;padding:12px 18px;background:var(--teal);color:#fff;cursor:pointer}
+footer{background:var(--forest);color:#cfddd8;padding:18px 0;font-size:13px}
+.howto{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:620px){.howto{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.hero h2{font-size:23px}}
+.howto figure{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.howto img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#dde6e0}
+.howto figcaption{padding:12px;font-size:14px}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* --- phieu in --- */
+#inphieu{display:none}
+@media print{
+  header,nav,footer,main{display:none!important}
+  #inphieu{display:block!important}
+  @page{size:A4;margin:10mm}
+  .sheet{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+  .phieu{border:1px dashed #999;border-radius:4mm;padding:6mm;height:128mm;
+    background-image:url('images/nen-phieu-ve-nha.jpg');background-size:cover;background-position:center;
+    display:flex;flex-direction:column;align-items:center;text-align:center;color:#163333}
+  .phieu h4{font-size:13pt;margin-bottom:1mm}
+  .phieu .tuan{font-size:11pt;font-weight:700;color:#156e68}
+  .phieu img.qr{width:38mm;height:38mm;margin:3mm 0}
+  .phieu p{font-size:9pt;line-height:1.35}
+  .phieu .nho{font-size:8pt;color:#526965;margin-top:auto}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="k">Tổ khối 2 · Trường Tiểu học XX</div>
+  <h1>Kho học liệu số dùng chung</h1>
+</div></header>
+
+<nav><div class="wrap">
+  <button role="tab" id="tb-home" aria-controls="v-home" aria-selected="true" data-v="home">Trang chủ</button>
+  <button role="tab" id="tb-gv" aria-controls="v-gv" aria-selected="false" data-v="gv">Dành cho giáo viên</button>
+  <button role="tab" id="tb-ph" aria-controls="v-ph" aria-selected="false" data-v="ph">Dành cho phụ huynh</button>
+</div></nav>
+
+<main><div class="wrap">
+
+<section class="view" id="v-home" role="tabpanel" aria-labelledby="tb-home" tabindex="0">
+  <div class="hero">
+    <img src="images/bia-trang-chu.jpg" width="1300" height="731" alt="Lớp học tiểu học vùng cao, cô giáo đứng bên bảng, học sinh ngồi học">
+    <div class="t">
+      <h2>Học liệu của cả tổ, dùng chung cho cả tổ — và về được tận nhà học sinh</h2>
+      <p>Mở trực tiếp trên điện thoại. Không cần cài đặt, không cần đăng nhập, không thu thập thông tin người dùng.</p>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b id="s-hl">0</b><span>học liệu trong kho</span></div>
+    <div class="stat"><b id="s-gv">0</b><span>giáo viên đã đóng góp</span></div>
+    <div class="stat"><b id="s-tuan">0</b><span>tuần đã có bài</span></div>
+  </div>
+
+  <div class="gates">
+    <button class="gate" data-go="gv">
+      <img src="images/loi-vao-giao-vien.jpg" width="900" height="675" loading="lazy" alt="Hai cô giáo cùng xem học liệu trên máy tính">
+      <div class="t"><b>Dành cho giáo viên</b><span>Tìm theo môn học, theo tuần, theo loại học liệu</span></div>
+    </button>
+    <button class="gate" data-go="ph">
+      <img src="images/loi-vao-phu-huynh.jpg" width="900" height="675" loading="lazy" alt="Mẹ và con cùng xem bài trên điện thoại trước hiên nhà">
+      <div class="t"><b>Dành cho phụ huynh</b><span>Tuần này con học gì, ở nhà ôn thế nào</span></div>
+    </button>
+  </div>
+
+  <div class="note">Kho chỉ nhận học liệu do giáo viên tự xây dựng. Không đăng tài liệu tải từ nguồn khác khi chưa được phép. Không đưa tên, hình ảnh hay thông tin riêng của học sinh lên kho.</div>
+</section>
+
+<section class="view" id="v-gv" role="tabpanel" aria-labelledby="tb-gv" tabindex="0" hidden>
+  <div class="mons" id="mons"></div>
+  <div class="filters">
+    <select id="f-tuan" aria-label="Chọn tuần"><option value="">Tất cả tuần</option></select>
+    <select id="f-loai" aria-label="Chọn loại học liệu"><option value="">Tất cả loại</option></select>
+    <input id="f-tim" type="search" placeholder="Tìm theo tên bài" aria-label="Tìm theo tên bài">
+  </div>
+  <div class="grid" id="luoi"></div>
+  <div class="empty" id="trong" hidden>Chưa có học liệu nào khớp với lựa chọn.</div>
+</section>
+
+<section class="view" id="v-ph" role="tabpanel" aria-labelledby="tb-ph" tabindex="0" hidden>
+  <div class="filters">
+    <select id="p-tuan" aria-label="Chọn tuần"></select>
+    <button class="btn" id="btn-in">In phiếu gửi về nhà</button>
+  </div>
+  <div id="ph-noidung"></div>
+  <h3 style="margin:24px 0 10px;color:var(--forest)">Chưa quen quét mã? Làm theo ba bước</h3>
+  <div class="howto">
+    <figure><img src="images/huong-dan-1-mo-camera.jpg" width="700" height="700" loading="lazy" alt="Bàn tay cầm điện thoại, ngón cái chạm vào biểu tượng máy ảnh"><figcaption><b>1.</b> Mở máy ảnh trên điện thoại.</figcaption></figure>
+    <figure><img src="images/huong-dan-2-huong-vao-ma.jpg" width="700" height="700" loading="lazy" alt="Hướng điện thoại vào ô mã vuông trên tờ phiếu"><figcaption><b>2.</b> Hướng vào ô mã vuông trên phiếu.</figcaption></figure>
+    <figure><img src="images/huong-dan-3-cham-duong-dan.jpg" width="700" height="700" loading="lazy" alt="Ngón tay chạm vào dòng chữ hiện trên màn hình điện thoại"><figcaption><b>3.</b> Chạm vào dòng chữ hiện ra.</figcaption></figure>
+  </div>
+</section>
+
+</div></main>
+
+<section id="inphieu"><div class="sheet" id="sheet"></div></section>
+
+<footer><div class="wrap">Kho học liệu số dùng chung của tổ khối 2. Mỗi học liệu ghi rõ người biên soạn và ngày đăng.</div></footer>
+
+<script>
+const DIACHI='__DIACHI__';
+const MON={toan:['Toán','images/mon-toan.jpg'],tv:['Tiếng Việt','images/mon-tieng-viet.jpg'],
+ tnxh:['Tự nhiên và Xã hội','images/mon-tnxh.jpg'],daoduc:['Đạo đức','images/mon-dao-duc.jpg'],
+ hdtn:['Hoạt động trải nghiệm','images/mon-hdtn.jpg']};
+const LOAI={phieu:'Phiếu bài tập',baigiang:'Bài giảng điện tử',trochoi:'Trò chơi học tập',deon:'Đề ôn tập',video:'Video minh họa'};
+const ANHLOAI={phieu:'images/loai-phieu-bai-tap.jpg',baigiang:'images/loai-bai-giang.jpg',
+ trochoi:'images/loai-tro-choi.jpg',deon:'images/loai-de-on-tap.jpg',video:'images/loai-video.jpg'};
+
+/* ===== SỬA Ở ĐÂY: mỗi học liệu một dòng ===== */
+const HOCLIEU=[
+ {id:'HL001',ten:'Phép cộng có nhớ trong phạm vi 100',mon:'toan',tuan:3,loai:'phieu',gv:'...',ngay:'2027-02-10',link:'#',nha:'Cùng con đếm 20 hạt ngô rồi tách thành hai phần, nói to kết quả.'},
+ {id:'HL002',ten:'Đọc hiểu bài “Bàn tay mẹ”',mon:'tv',tuan:3,loai:'baigiang',gv:'...',ngay:'2027-02-11',link:'#',nha:'Nghe con đọc một đoạn, hỏi con mẹ đã làm những việc gì.'},
+ {id:'HL003',ten:'Trò chơi ghép vần ăn - ăng',mon:'tv',tuan:4,loai:'trochoi',gv:'...',ngay:'2027-02-18',link:'#',nha:'Tìm quanh nhà ba đồ vật có tiếng chứa vần ăn.'},
+ {id:'HL004',ten:'Cây xanh quanh nhà em',mon:'tnxh',tuan:4,loai:'video',gv:'...',ngay:'2027-02-19',link:'#',nha:'Cùng con gọi tên ba loại cây trồng quanh nhà.'}
+];
+/* ===== HẾT PHẦN SỬA ===== */
+
+const $=i=>document.getElementById(i);
+let monChon='';
+function show(v){
+  document.querySelectorAll('.view').forEach(s=>s.hidden=(s.id!=='v-'+v));
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.v===v)));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+document.querySelectorAll('.gate').forEach(b=>b.onclick=()=>show(b.dataset.go));
+
+$('s-hl').textContent=HOCLIEU.length;
+$('s-gv').textContent=new Set(HOCLIEU.map(h=>h.gv).filter(g=>g&&g!=='...')).size;
+$('s-tuan').textContent=new Set(HOCLIEU.map(h=>h.tuan)).size;
+
+$('mons').innerHTML=Object.entries(MON).map(([k,[t,a]])=>
+ `<button class="mon" data-mon="${k}" aria-pressed="false"><img src="${a}" alt="" width="30" height="30">${t}</button>`).join('');
+document.querySelectorAll('.mon').forEach(b=>b.onclick=()=>{
+  monChon = (monChon===b.dataset.mon)?'':b.dataset.mon;
+  document.querySelectorAll('.mon').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.mon===monChon)));
+  ve();
+});
+
+for(const[k,v]of Object.entries(LOAI))$('f-loai').insertAdjacentHTML('beforeend',`<option value="${k}">${v}</option>`);
+const tuans=[...new Set(HOCLIEU.map(h=>h.tuan))].sort((a,b)=>a-b);
+tuans.forEach(t=>{
+  $('f-tuan').insertAdjacentHTML('beforeend',`<option value="${t}">Tuần ${t}</option>`);
+  $('p-tuan').insertAdjacentHTML('beforeend',`<option value="${t}">Tuần ${t}</option>`);
+});
+
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function anh(h){return h.anh||ANHLOAI[h.loai]||'images/loai-phieu-bai-tap.jpg'}
+
+function ve(){
+  const t=$('f-tuan').value,l=$('f-loai').value,q=$('f-tim').value.trim().toLowerCase();
+  const ds=HOCLIEU.filter(h=>(!monChon||h.mon===monChon)&&(!t||String(h.tuan)===t)&&(!l||h.loai===l)&&(!q||h.ten.toLowerCase().includes(q)));
+  $('trong').hidden=ds.length>0;
+  $('luoi').innerHTML=ds.map(h=>`<article class="card">
+    <img src="${anh(h)}" width="650" height="488" loading="lazy" alt="">
+    <div class="t"><span class="tag">${MON[h.mon]?MON[h.mon][0]:''} · Tuần ${h.tuan}</span>
+      <h3>${esc(h.ten)}</h3>
+      <div class="meta">${LOAI[h.loai]||''}<br>Biên soạn: ${esc(h.gv)} · ${esc(h.ngay)}</div></div>
+    <a class="open" href="${esc(h.link)}">Mở học liệu</a></article>`).join('');
+}
+['f-tuan','f-loai','f-tim'].forEach(i=>$(i).addEventListener('input',ve));
+ve();
+
+function veTuan(){
+  const t=$('p-tuan').value;
+  const ds=HOCLIEU.filter(h=>String(h.tuan)===t);
+  $('ph-noidung').innerHTML=ds.length?`<div class="week"><h3>Tuần ${t} — việc ôn ở nhà</h3>
+    <p style="color:var(--muted);font-size:14px">Mỗi việc khoảng 5 phút, dùng đồ vật sẵn có trong nhà, không cần mua gì thêm.</p>
+    ${ds.map(h=>`<div class="task"><img src="${anh(h)}" width="68" height="68" loading="lazy" alt="">
+      <div><b>${esc(h.ten)}</b><p>${esc(h.nha||'')}</p>
+      <a href="${esc(h.link)}" style="color:var(--teal);font-weight:600;font-size:14px">Mở bài của con</a></div></div>`).join('')}
+    </div>`:'<div class="empty">Tuần này chưa có bài gửi về nhà.</div>';
+  const n=ds.length;
+  $('sheet').innerHTML=Array.from({length:4},()=>`<div class="phieu">
+    <h4>Tuần này con học gì</h4><div class="tuan">TUẦN ${t}</div>
+    <img class="qr" src="images/ma-qr.png" alt="">
+    <p>Quét mã bằng máy ảnh điện thoại để xem ${n} việc ôn ở nhà của tuần này.</p>
+    <p class="nho">Mỗi việc khoảng 5 phút, dùng đồ vật sẵn có trong nhà. Không cần cài đặt, không tốn dung lượng.</p>
+  </div>`).join('');
+}
+$('p-tuan').addEventListener('change',veTuan);
+$('btn-in').onclick=()=>window.print();
+veTuan();
+</script>
+</body></html>
