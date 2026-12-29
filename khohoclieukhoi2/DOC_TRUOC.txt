@@ -1,0 +1,38 @@
+KHO HOC LIEU SO DUNG CHUNG - TO KHOI 2
+=======================================
+Dia chi dang chay:
+https://muahyvong2026.github.io/khohoclieukhoi2/
+
+TRONG GOI
+  index.html   Trang kho. Mo bang trinh duyet la chay.
+  images/      18 anh that + ma QR. Da toi uu, tong 1,3 MB.
+  DOC_TRUOC.txt
+
+NHAP HOC LIEU
+  Mo index.html bang Notepad hoac VS Code.
+  Tim dong:  ===== SUA O DAY =====
+  Moi hoc lieu mot dong. Chep mau co san roi sua.
+    id     ma hoc lieu, vi du HL001
+    ten    ten bai
+    mon    toan / tv / tnxh / daoduc / hdtn
+    tuan   so tuan, vi du 3
+    loai   phieu / baigiang / trochoi / deon / video
+    gv     ten nguoi bien soan
+    ngay   2027-02-10
+    link   duong dan toi hoc lieu that
+    nha    viec on o nha, mot cau ngan cho phu huynh
+  Khong can khai anh. Trang tu lay anh theo truong "loai".
+  Muon dat anh rieng thi them:  anh:'images/ten-anh.jpg'
+
+  Ba con so tren trang chu tu dem, khong go tay.
+
+IN PHIEU GUI VE NHA
+  Vao tab "Danh cho phu huynh", chon tuan, bam "In phieu gui ve nha".
+  Mot trang A4 duoc 4 phieu. Cat theo net dut.
+  Phieu co ma QR va co ghi san cac viec on, nen gia dinh khong co
+  dien thoai thong minh van dung duoc.
+
+LUU Y
+  Khong dua ten, anh, thong tin rieng cua hoc sinh len kho.
+  Chi dang hoc lieu do giao vien tu xay dung.
+  Moi hoc lieu phai ghi ro nguoi bien soan va ngay dang.

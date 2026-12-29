@@ -73,14 +73,16 @@ footer{background:var(--forest);color:#cfddd8;padding:18px 0;font-size:13px}
   #inphieu{display:block!important}
   @page{size:A4;margin:10mm}
   .sheet{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
-  .phieu{border:1px dashed #999;border-radius:4mm;padding:6mm;height:128mm;
+  .phieu{border:1px dashed #999;border-radius:4mm;padding:5mm;height:132mm;
     background-image:url('images/nen-phieu-ve-nha.jpg');background-size:cover;background-position:center;
     display:flex;flex-direction:column;align-items:center;text-align:center;color:#163333}
-  .phieu h4{font-size:13pt;margin-bottom:1mm}
-  .phieu .tuan{font-size:11pt;font-weight:700;color:#156e68}
-  .phieu img.qr{width:38mm;height:38mm;margin:3mm 0}
-  .phieu p{font-size:9pt;line-height:1.35}
-  .phieu .nho{font-size:8pt;color:#526965;margin-top:auto}
+  .phieu h4{font-size:12.5pt;margin-bottom:0}
+  .phieu .tuan{font-size:10.5pt;font-weight:700;color:#156e68;margin-bottom:1mm}
+  .phieu img.qr{width:33mm;height:33mm;margin:1mm 0 2mm}
+  .phieu p{font-size:8.5pt;line-height:1.3}
+  .phieu ol{text-align:left;font-size:8.5pt;line-height:1.35;margin:1mm 0 0 4mm;padding:0}
+  .phieu ol li{margin-bottom:1mm}
+  .phieu .nho{font-size:7.5pt;color:#526965;margin-top:auto;padding-top:2mm}
 }
 </style>
 </head>
@@ -159,7 +161,7 @@ footer{background:var(--forest);color:#cfddd8;padding:18px 0;font-size:13px}
 <footer><div class="wrap">Kho học liệu số dùng chung của tổ khối 2. Mỗi học liệu ghi rõ người biên soạn và ngày đăng.</div></footer>
 
 <script>
-const DIACHI='__DIACHI__';
+const DIACHI='https://muahyvong2026.github.io/khohoclieukhoi2/';
 const MON={toan:['Toán','images/mon-toan.jpg'],tv:['Tiếng Việt','images/mon-tieng-viet.jpg'],
  tnxh:['Tự nhiên và Xã hội','images/mon-tnxh.jpg'],daoduc:['Đạo đức','images/mon-dao-duc.jpg'],
  hdtn:['Hoạt động trải nghiệm','images/mon-hdtn.jpg']};
@@ -232,11 +234,13 @@ function veTuan(){
       <a href="${esc(h.link)}" style="color:var(--teal);font-weight:600;font-size:14px">Mở bài của con</a></div></div>`).join('')}
     </div>`:'<div class="empty">Tuần này chưa có bài gửi về nhà.</div>';
   const n=ds.length;
+  const dsViec=ds.map(h=>`<li><b>${esc(h.ten)}</b><br>${esc(h.nha||'')}</li>`).join('');
   $('sheet').innerHTML=Array.from({length:4},()=>`<div class="phieu">
     <h4>Tuần này con học gì</h4><div class="tuan">TUẦN ${t}</div>
     <img class="qr" src="images/ma-qr.png" alt="">
-    <p>Quét mã bằng máy ảnh điện thoại để xem ${n} việc ôn ở nhà của tuần này.</p>
-    <p class="nho">Mỗi việc khoảng 5 phút, dùng đồ vật sẵn có trong nhà. Không cần cài đặt, không tốn dung lượng.</p>
+    <p><b>${n} việc ôn ở nhà</b> — quét mã để xem đầy đủ</p>
+    ${dsViec?`<ol>${dsViec}</ol>`:''}
+    <p class="nho">Mỗi việc khoảng 5 phút, dùng đồ vật sẵn có trong nhà. Không cần cài đặt, không tốn dung lượng. Không quét được mã thì làm theo các việc ghi ở trên.</p>
   </div>`).join('');
 }
 $('p-tuan').addEventListener('change',veTuan);
